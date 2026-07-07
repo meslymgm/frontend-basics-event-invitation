@@ -1,0 +1,361 @@
+/* Reset */
+:root{
+    --background: #FFF8FB;
+    --primary:#d46a8a;
+    --secondary:#6F5E76;
+    --card:#FFFFFF;
+    --text:#4B4B4B;
+    --border:#EADCE6;
+    --light:#F8F2F5;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Entire page */
+body {
+    background:linear-gradient(
+        180deg,
+        #FFF8FB 0%,
+        #F8F2F5 100%
+    );
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* Container */
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Invitation Card */
+.card {
+    width: 700px;
+    background: var(--card);
+    padding: 60px;
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 1px solid var(--border);
+    animation: fadeUp .8s ease;
+    position:relative;
+    overflow: hidden;
+    /* border:5px solid hotpink; */
+}
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:220px;
+    height:220px;
+    background:url("flowers_top_left.png") no-repeat;
+    background-size:contain;
+    opacity:.2;
+}
+.card::after{
+    content:"";
+    position:absolute;
+    bottom:-40px;
+    right:0;
+    width:220px;
+    height:220px;
+    background:url("flowers_bottom_right.png") no-repeat;
+    background-size:contain;
+    opacity:.2;
+}
+
+header h1 {
+    font-family: "Great vibes", cursive;
+    font-size: 4.8rem;
+    color: var(--primary);
+    font-weight: 400;
+    margin-top: 20px 0;
+    line-height: 1.1;
+}
+header h2{
+    font-family:"Cormorant Garamond", serif;
+    font-size:2rem;
+    color:#7b5c74;
+    font-weight:600;
+    margin:20px 0;
+}
+.invite-text{
+    font-size:1.1rem;
+    color:#756576;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+.verse{
+    /* margin-top:30px; */
+    font-family:"Cormorant Garamond", serif;
+    font-size:1.0rem;
+    font-style:italic;
+    color:#777;
+    line-height:1.8;
+    max-width: 500px;
+    margin:auto;
+}
+.reference {
+    margin-top:15px;
+    font-weight:600;
+    color:#d46a8a;
+    letter-spacing:2px;
+}
+header {
+    margin-bottom: 50px;
+}
+main {
+    margin-bottom: 40px;
+}
+p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #7b5c74
+}
+.verse-top {
+    margin-bottom: 60px;
+}
+.divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary),transparent);
+    margin: 40px auto;
+    border-radius: 10px;
+}
+.hero{
+    margin-top:40px;
+    margin-bottom:60px;
+}
+.event-details{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:30px;
+    margin-bottom: 60px;
+}
+.details{
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 20px;
+    transition:.3s;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+    margin: auto;
+}
+.details:hover{
+transform: translateY(-6px);
+box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+}
+.icon{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+.location-card{
+    background:var(--light);
+    /* border-radius:20px; */
+    /* padding:45px; */
+    /* margin:50px auto; */
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 20px;
+    transition:.3s;
+    box-shadow:0 8px 25px rgba(0,0,0,.05)
+}
+.event-details h3{
+    color:var(--secondary);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+.event-details p{
+    color:var(--secondary);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+.location-card h3{
+    color:var(--secondary);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+.location-card p{
+    color:#777;
+    margin-bottom:30px;
+}
+.map-button{
+    display:inline-block;
+    padding:18px 42px;
+    border-radius:50px;
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #B86B8A
+    );
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.35s;
+}
+.map-button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(201,124,157,.35);
+}
+/* -------------------------
+   Butterflies
+-------------------------*/
+
+.butterfly{
+    position:absolute;
+    width:clamp(26px, 6vw, 42px);
+    pointer-events:none;
+    z-index:5;
+    opacity:.95;
+}
+
+.butterfly2{
+    top:10%;
+    right:8%;
+    animation:
+        fly1 9s ease-in-out infinite,
+        flap .6s ease-in-out infinite;
+}
+
+.butterfly1{
+    bottom:12%;
+    left:8%;
+    width:5%;
+    animation:
+        fly2 11s ease-in-out infinite,
+        flap .5s ease-in-out infinite;
+}
+/* wing flapping */
+
+@keyframes flap{
+    0%,100%{
+        transform:scale(1) rotate(-8deg);
+    }
+    50%{
+        transform:scale(1.08) rotate(8deg);
+    }
+}
+
+/* floating paths */
+
+@keyframes fly1{
+    0%{
+        transform:translate(0,0);
+    }
+    25%{
+        transform:translate(-18px,-15px);
+    }
+    50%{
+        transform:translate(-30px,8px);
+    }
+    75%{
+        transform:translate(-12px,-18px);
+    }
+    100%{
+        transform:translate(0,0);
+    }
+}
+
+@keyframes fly2{
+    0%{
+        transform:translate(0,0);
+    }
+    25%{
+        transform:translate(22px,-18px);
+    }
+    50%{
+        transform:translate(38px,5px);
+    }
+    75%{
+        transform:translate(18px,-15px);
+    }
+    100%{
+        transform:translate(0,0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   Mobile Responsive
+=========================== */
+
+@media (max-width:768px){
+
+    body{
+        padding:20px;
+    }
+
+    .card{
+        width:100%;
+        padding:35px 25px;
+        border-radius:24px;
+    }
+
+    header h1{
+        font-size:3.2rem;
+    }
+
+    header h2{
+        font-size:1.7rem;
+    }
+
+    .verse{
+        font-size:1.1rem;
+    }
+
+    .event-details{
+        grid-template-columns:1fr;
+    }
+
+    .location-card{
+        padding:30px 20px;
+    }
+
+    .map-button{
+        width:100%;
+    }
+
+
+}
+.flower {
+    position: absolute;
+    width: 220px;
+    opacity: .2;
+    pointer-events: none;
+}
+
+.flower-top-right {
+    top: 0;
+    right: 0;
+}
+
+.flower-bottom-left {
+    bottom: 0;
+    left: 0;
+}
+footer h3 {
+    color: #7b5c74
+}
